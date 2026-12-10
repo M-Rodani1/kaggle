@@ -1,0 +1,40 @@
+# Environment, caches, IDE / OS files
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+catboost_info/
+*.save
+
+# Model outputs
+AutogluonModels/
+ag_quick/
+ag_fe/
+ag_freq/
+ag_full/
+gpt2_out/
+*.pkl
+*.pt
+
+# Competition data, predictions and logs (Kaggle rules forbid redistributing the data)
+data/
+*.csv
+*.npy
+*.npz
+*.parquet
+*.zip
+*.log
+log_*.txt
+
+# pool/: downloaded public predictions and other people's files stay local.
+# Only my own scripts and small result files at the top level of pool/ are committed.
+pool/*
+!pool/validate_pool*.py
+!pool/accepted*_names.json
+!pool/p7_stage*.json
+!pool/p8_*.json
+!pool/pool*_results.json
+!pool/pool6_stage*.json
+!pool/stage*_results.json

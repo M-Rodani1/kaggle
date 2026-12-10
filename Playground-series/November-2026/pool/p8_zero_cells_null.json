@@ -1,0 +1,11 @@
+{
+ "cells": 112,
+ "observed_zero_cells": 25,
+ "null_zero_cells_mean": 30.5805,
+ "null_zero_cells_p95": 35.0,
+ "observed_zero_mass": 5.485680898513593,
+ "null_zero_mass_mean": 10.793743236014866,
+ "null_zero_mass_p95": 16.264705257175724,
+ "p_value_mass": 0.9845,
+ "p_value_cells": 0.99
+}
