@@ -14,7 +14,7 @@ cross-validation, not by public score.
 | AutoGluon with frequency features | 0.94783 |
 | Target-encoding ladder E1-E6 (4-leaf LightGBM, nested out-of-fold TE, digit keys, GLM-boost) | 0.94995 |
 | Stack of my own 7 models | 0.95041 |
-| Stack with public OOF predictions, first pool (`stack_pool2.py`) | 0.95220 (nested) |
+| Stack with public OOF predictions, first pool (`archive/earlier_stacks/stack_pool2.py`) | 0.95220 (nested) |
 | Stack with public OOF predictions, 212 members (`stack_pool4.py`) | **0.95264 (nested)** |
 
 ## Method
@@ -48,10 +48,24 @@ The full record, with every table, is in [`pool_report.md`](pool_report.md).
 
 ## Files
 
+Needed to rebuild the final submission:
+
+- `stack_pool4.py`: the final 212-member stack (`--final` writes `submission_pool4.csv`)
+- `pool/validate_pool.py`, `pool/validate_pool4.py`: member validation; they write the
+  `pool/accepted*_names.json` lists the stack reads
 - `s6e11_ladder.ipynb`, `features.ipynb`, `S6E11AutogluonML.ipynb`: my own models
-- `stack_pool*.py`: stacking rounds (`stack_pool4.py` is the final stack)
-- `pool/validate_pool*.py`: validation of public OOF members; `pool/*.json`: results
-- `p7_*.py`, `p8_*.py`: leak checks, parent/sibling features, zero-fraud-zone tests
+- `pool_report.md`: full write-up of every round; `pool/*.json`: saved results
+
+`archive/` keeps the rest for the record (none of it is needed for the final result):
+
+- `early_models/`: first AutoGluon / MLP / frequency-feature runs and blends (0.9417 to 0.950)
+- `earlier_stacks/`: `stack_pool.py` to `stack_pool3.py`, the stacks before the final one
+- `rounds5_6/`: wider pools and non-linear stackers that gave no gain
+- `round7_leak_checks/`: row-order / duplicate leak checks and parent/sibling features (no gain)
+- `final_round/`: the 346-member stack and the zero-fraud-zone tests (both rejected)
+
+All scripts use paths relative to the project root, so run them from there, e.g.
+`python archive/earlier_stacks/stack_pool3.py`.
 
 Competition data and predictions are not included (Kaggle rules forbid redistributing the data).
 To rerun, download the competition data with the Kaggle CLI and the public datasets listed in
